@@ -2,7 +2,8 @@ import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 
-import { SiteHeader, themeScript } from '@/components/site-header'
+import { SiteHeader } from '@/components/site-header'
+import { ThemeKeeper, themeScript } from '@/hooks/use-theme'
 import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
@@ -37,6 +38,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <ThemeKeeper />
         <SiteHeader />
         {children}
         <TanStackDevtools
